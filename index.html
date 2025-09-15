@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fichaje Asistencia</title>
+</head>
+<body>
+<h2>Fichaje de Asistencia</h2>
+
+<label for="empleado">Selecciona tu nombre:</label>
+<select id="empleado">
+  <option value="Juan Pérez">Juan Pérez</option>
+  <option value="María Gómez">María Gómez</option>
+  <option value="Bernabé Araos">Bernabé Araos</option>
+</select>
+
+<br><br>
+<button onclick="fichar('Ingreso')">Ingreso</button>
+<button onclick="fichar('Egreso')">Egreso</button>
+
+<script>
+function fichar(tipo) {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      // Coordenadas de la planta (reemplazá con las tuyas)
+      const latPlanta = -32.612954;
+      const lonPlanta = -63.587251;
+      const radio = 0.0001; // aprox 50 metros
+
+      const distancia = Math.sqrt(Math.pow(lat - latPlanta,2) + Math.pow(lon - lonPlanta,2));
+
+      if (distancia <= radio) {
+        // Enviar datos a Google Sheets a través de tu Web App
+        fetch("https://script.google.com/macros/s/AKfycbxq1YeTyyBF8GtpN1shOanc2uxukkAw_IHo08fiuJOhlbmSCTEI0JESV7vlXZQt89dodw/exec", {
+          method: "POST",
+          body: JSON.stringify({
+            lat: lat,
+            lon: lon,
